@@ -1,0 +1,97 @@
+{
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Returns one booth by its ID If Success: 200 OK with the venue. Errors: 404 if not found; 500 for a server or database error."
+      }
+    },
+    "/api/booths/search": {
+      "post": {
+        "description": "Filters booths using any supplied form fields. Optional fields: exhibitionId, size, price, status If Success: 200 OK with matching booths, or an empty array if none match. Error: 500 for a server or database error."
+      }
+    },
+    "/api/booths/exhibition/6b1456e6d4b77bcef4e33488": {
+      "get": {
+        "description": "Returns booths linked with the exhibition ID If Success: 200 OK with a booth array. Error: 500 for a server or database error."
+      }
+    },
+    "/api/booths": {
+      "post": {
+        "description": "Adds an available booth to an existing exhibition. Form fields: boothNumber, size, price, exhibitionId. If Success: 201 Created with a message. Errors: 400 if the venue or organizer is not found; 500 for a server or database error"
+      }
+    },
+    "/api/booths/6b1457a8d4b77bcef4e33489": {
+      "put": {
+        "description": "Updates a booth’s number, size, or price. Form fields: boothNumber, size, price If Success: 200 OK with a message. Errors: 404 if the exhibition is not found; 500 for a server or database error."
+      },
+      "delete": {
+        "description": "Deletes a booth only if no reservation refers to it If Success: 200 OK with a message. Errors: 400 if it cannot be deleted; 500 for a server or database error."
+      }
+    },
+    "/api/venues": {
+      "get": {
+        "description": "Returns all venue If Success: 200 OK with a venue array. Error: 500 for a server or database error."
+      },
+      "post": {
+        "description": "Creates a venue. Form fields: name, address, postalCode, capacity, facilities if Success: 200 OK with the venue. Errors: 404 if not found; 500 for a server or database error."
+      }
+    },
+    "/api/venues/6b143a333743def5acc97d6a": {
+      "get": {
+        "description": "Returns one venue by its ID If Success: 200 OK with the venue. Errors: 404 if not found; 500 for a server or database error."
+      },
+      "put": {
+        "description": "Updates venue details. Form fields: name, address, postalCode, capacity, facilities If Success: 200 OK with a message. Errors: 404 if the venue is not found; 500 for a server or database error."
+      },
+      "delete": {
+        "description": "Deletes a venue only if no exhibition uses it. If 200 OK with a message. Errors: 400 if it cannot be deleted; 500 for a server or database error."
+      }
+    },
+    "/api/exhibitions": {
+      "post": {
+        "description": "Creates an exhibition linked to an existing venue and organizer. Required form fields: name, description, startDate, startTime, endDate, endTime, venueId, organizerId If Success: 201 Created with a message. Errors: 400 if the venue or organizer is not found; 500 for a server or database error."
+      }
+    },
+    "/api/exhibitions/6b1456e6d4b77bcef4e33488": {
+      "put": {
+        "description": "Updates exhibition details. Form fields: name, description, startDate, startTime, endDate, endTime, venueId, status If Success: 200 OK with a message. Errors: 404 if the exhibition is not found; 500 for a server or database error."
+      },
+      "delete": {
+        "description": "Deletes an exhibition and its booths if no reservations are linked to it If Success: 200 OK with a message. Errors: 400 if it cannot be deleted; 500 for a server or database error."
+      },
+      "get": {
+        "description": "Returns one exhibition by its MongoDB ID and includes its venue details\nIf Success: 200 OK with the exhibition. Errors: 404 if not found; 500 for a server or database error."
+      }
+    },
+    "/api/reservations/exhibition/6b1456e6d4b77bcef4e33488": {
+      "get": {
+        "description": "Returns reservations for the exhibition ID, with booth and exhibition details If Success: 200 OK with a reservation array. Error: 500 for a server or database error."
+      }
+    },
+    "/api/Exhibitions": {
+      "get": {
+        "description": "Returns all exhibitions and their venue name, address, and postal code\nIf Success: 200 OK with an array of exhibitions. Error: 500 if a server or database error occurs."
+      }
+    },
+    "/api/reservations": {
+      "post": {
+        "description": "Reserves a booth if it exists and is available. Required form fields: exhibitorName, exhibitorEmail, exhibitorCompany, boothId. The server sets the reservation date and confirmed status, then marks the booth as reserved. If Success: 201 Created with the reservation. Errors: 400 if the booth is missing or unavailable; 500 for a server or database error."
+      }
+    },
+    "/api/exhibitions/search": {
+      "post": {
+        "description": "Searches by any fields. Name search is case-insensitive; date matches the exhibition’s start date; Optional form fields: name, date (YYYY-MM-DD), venueId If Success: 200 OK with matching exhibitions, or an empty array if none match. Error: 500 for a server or database error."
+      }
+    },
+    "/api/reservations/exhibitor/Daniel%20Tan": {
+      "get": {
+        "description": "Returns reservations matching the exact exhibitor name, with booth and exhibition details If Success: 200 OK with a reservation array. Error: 500 for a server or database error."
+      }
+    },
+    "/api/reservations/6b1458fcd4b77bcef4e3348b": {
+      "delete": {
+        "description": "Marks a reservation as cancelled and makes its booth available again \nIf Success: 200 OK with a confirmation message. Error: 404 if the reservation is missing or already cancelled; 500 for a server or database error."
+      }
+    }
+  }
+}
