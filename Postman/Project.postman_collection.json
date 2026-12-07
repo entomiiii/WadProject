@@ -1,0 +1,783 @@
+{
+  "info": {
+    "_postman_id": "8a7d4360-0e09-4540-8d10-f5234083f152",
+    "name": "Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60080032",
+    "_collection_link": "https://go.postman.co/collection/60080032-8a7d4360-0e09-4540-8d10-f5234083f152?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Feature 1  Browse exhibitions",
+      "item": [
+        {
+          "name": "Get all exhibitions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/Exhibitions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "Exhibitions"
+              ]
+            },
+            "description": "Returns all exhibitions and their venue name, address, and postal code"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 2 Search exhibitions",
+      "item": [
+        {
+          "name": "Search Exhibitions by Event name,date or id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "ComicCon",
+                  "value": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/exhibitions/search",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "exhibitions",
+                "search"
+              ]
+            },
+            "description": "Searches by any fields. Name search is case-insensitive; date matches the exhibition’s start date; Optional form fields: name, date (YYYY-MM-DD), venueId"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 3  View exhibition details",
+      "item": [
+        {
+          "name": "View Exhibition Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/exhibitions/6b1456e6d4b77bcef4e33488",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "exhibitions",
+                "6b1456e6d4b77bcef4e33488"
+              ]
+            },
+            "description": "Returns one exhibition by its MongoDB ID and includes its venue details"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 4 Browse and search booths",
+      "item": [
+        {
+          "name": "Get Booths by Exhibition",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/booths/exhibition/6b1456e6d4b77bcef4e33488",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "booths",
+                "exhibition",
+                "6b1456e6d4b77bcef4e33488"
+              ]
+            },
+            "description": "Returns booths linked with the exhibition ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Booth",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "exhibitionId",
+                  "value": "6b1456e6d4b77bcef4e33488"
+                },
+                {
+                  "key": "size",
+                  "value": "4m x 4m"
+                },
+                {
+                  "key": "price",
+                  "value": "6999"
+                },
+                {
+                  "key": "status",
+                  "value": "available"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/booths/search",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "booths",
+                "search"
+              ]
+            },
+            "description": "Filters booths using any supplied form fields. Optional fields: exhibitionId, size, price, status"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Booth by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            },
+            "description": "Returns one booth by its ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 5 Reserve a booth",
+      "item": [
+        {
+          "name": "Reserve Booth",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "exhibitorName",
+                  "value": "Daniel Tan"
+                },
+                {
+                  "key": "exhibitorEmail",
+                  "value": "daniel@outlook.com"
+                },
+                {
+                  "key": "exhibitorCompany",
+                  "value": "Tan Comic"
+                },
+                {
+                  "key": "boothId",
+                  "value": "6b1457a8d4b77bcef4e33489"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/reservations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "reservations"
+              ]
+            },
+            "description": "Reserves a booth if it exists and is available. Required form fields: exhibitorName, exhibitorEmail, exhibitorCompany, boothId. The server sets the reservation date and confirmed status, then marks the booth as reserved."
+          },
+          "response": []
+        },
+        {
+          "name": "Reserve Booth 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "exhibitorName",
+                  "value": "Daniel Tan"
+                },
+                {
+                  "key": "exhibitorEmail",
+                  "value": "daniel@outlook.com"
+                },
+                {
+                  "key": "exhibitorCompany",
+                  "value": "Tan Comic"
+                },
+                {
+                  "key": "boothId",
+                  "value": "6b1457a8d4b77bcef4e33489"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/reservations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "reservations"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 6 Manage reservation",
+      "item": [
+        {
+          "name": "Cancel Reservation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/reservations/6b1458fcd4b77bcef4e3348b",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "reservations",
+                "6b1458fcd4b77bcef4e3348b"
+              ]
+            },
+            "description": "Marks a reservation as cancelled and makes its booth available again"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Reservations by Exhibitor Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/reservations/exhibitor/Daniel Tan",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "reservations",
+                "exhibitor",
+                "Daniel Tan"
+              ]
+            },
+            "description": "Returns reservations matching the exact exhibitor name, with booth and exhibition details"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 7 Organizer Managerment",
+      "item": [
+        {
+          "name": "Manage Exhibitions",
+          "item": [
+            {
+              "name": "Create Exhibition",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Singapore ComicCon"
+                    },
+                    {
+                      "key": "description",
+                      "value": "An Exhibition featuring Comics"
+                    },
+                    {
+                      "key": "startDate",
+                      "value": "2027-03-12"
+                    },
+                    {
+                      "key": "startTime",
+                      "value": "09:00"
+                    },
+                    {
+                      "key": "endDate",
+                      "value": "2027-03-14"
+                    },
+                    {
+                      "key": "endTime",
+                      "value": "20:00"
+                    },
+                    {
+                      "key": "venueId",
+                      "value": "6b143a333743def5acc97d6a"
+                    },
+                    {
+                      "key": "organizerId",
+                      "value": "6b1439cb87acb86cf315af66"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/exhibitions",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "exhibitions"
+                  ]
+                },
+                "description": "Creates an exhibition linked to an existing venue and organizer. Required form fields: name, description, startDate, startTime, endDate, endTime, venueId, organizerId"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Exhibitions",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/exhibitions/6b1456e6d4b77bcef4e33488",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "exhibitions",
+                    "6b1456e6d4b77bcef4e33488"
+                  ]
+                },
+                "description": "Deletes an exhibition and its booths if no reservations are linked to it"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Exhibition",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Singapore ComicCon"
+                    },
+                    {
+                      "key": "description",
+                      "value": "An exhibition featuring comics and collectibles."
+                    },
+                    {
+                      "key": "startDate",
+                      "value": "2027-03-12"
+                    },
+                    {
+                      "key": "startTime",
+                      "value": "09:00"
+                    },
+                    {
+                      "key": "endDate",
+                      "value": "2027-03-14"
+                    },
+                    {
+                      "key": "endTime",
+                      "value": "20:00"
+                    },
+                    {
+                      "key": "venueId",
+                      "value": "6b143a333743def5acc97d6a"
+                    },
+                    {
+                      "key": "status",
+                      "value": "open"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/exhibitions/6b1456e6d4b77bcef4e33488",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "exhibitions",
+                    "6b1456e6d4b77bcef4e33488"
+                  ]
+                },
+                "description": "Updates exhibition details. Form fields: name, description, startDate, startTime, endDate, endTime, venueId, status"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Manage Venues",
+          "item": [
+            {
+              "name": "Get all Venue",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/venues",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "venues"
+                  ]
+                },
+                "description": "Returns all venue"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Venue",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Harbourfront Exhibition Hall"
+                    },
+                    {
+                      "key": "address",
+                      "value": "1 HarbourFront Place, Singapore"
+                    },
+                    {
+                      "key": "postalCode",
+                      "value": "098633"
+                    },
+                    {
+                      "key": "capacity",
+                      "value": "500"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "Wi-Fi,Power"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/venues/6b143a333743def5acc97d6a",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "venues",
+                    "6b143a333743def5acc97d6a"
+                  ]
+                },
+                "description": "Updates venue details. Form fields: name, address, postalCode, capacity, facilities"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Venue",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/venues/6b143a333743def5acc97d6a",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "venues",
+                    "6b143a333743def5acc97d6a"
+                  ]
+                },
+                "description": "Deletes a venue only if no exhibition uses it. Success"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Venue",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Harbourfront Exhibition Hall"
+                    },
+                    {
+                      "key": "address",
+                      "value": "1 HarbourFront Place, Singapore"
+                    },
+                    {
+                      "key": "postalCode",
+                      "value": "098633"
+                    },
+                    {
+                      "key": "capacity",
+                      "value": "500"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "Wi-Fi, power"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/venues",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "venues"
+                  ]
+                },
+                "description": "Creates a venue. Form fields: name, address, postalCode, capacity, facilities"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Venue by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/venues/6b143a333743def5acc97d6a",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "venues",
+                    "6b143a333743def5acc97d6a"
+                  ]
+                },
+                "description": "Returns one venue by its ID"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Manage Booths",
+          "item": [
+            {
+              "name": "Create Booth",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "boothNumber",
+                      "value": "A01"
+                    },
+                    {
+                      "key": "size",
+                      "value": "3m x 3m"
+                    },
+                    {
+                      "key": "price",
+                      "value": "500"
+                    },
+                    {
+                      "key": "exhibitionId",
+                      "value": "6b1456e6d4b77bcef4e33488"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/booths",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "booths"
+                  ]
+                },
+                "description": "Adds an available booth to an existing exhibition. Form fields: boothNumber, size, price, exhibitionId."
+              },
+              "response": []
+            },
+            {
+              "name": "Update Booth",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "boothNumber",
+                      "value": "A01 - Updated"
+                    },
+                    {
+                      "key": "size",
+                      "value": "4m x 4m"
+                    },
+                    {
+                      "key": "price",
+                      "value": "6999"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/booths/6b1457a8d4b77bcef4e33489?boothNumber=A01-Updated&size=4m x 3m&price=600",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "booths",
+                    "6b1457a8d4b77bcef4e33489"
+                  ],
+                  "query": [
+                    {
+                      "key": "boothNumber",
+                      "value": "A01-Updated"
+                    },
+                    {
+                      "key": "size",
+                      "value": "4m x 3m"
+                    },
+                    {
+                      "key": "price",
+                      "value": "600"
+                    }
+                  ]
+                },
+                "description": "Updates a booth’s number, size, or price. Form fields: boothNumber, size, price"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Booth by id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/booths/6b1457a8d4b77bcef4e33489",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "booths",
+                    "6b1457a8d4b77bcef4e33489"
+                  ]
+                },
+                "description": "Deletes a booth only if no reservation refers to it"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Review Reservations",
+          "item": [
+            {
+              "name": "Review Reservation by exhibition id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/reservations/exhibition/6b1456e6d4b77bcef4e33488",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "reservations",
+                    "exhibition",
+                    "6b1456e6d4b77bcef4e33488"
+                  ]
+                },
+                "description": "Returns reservations for the exhibition ID, with booth and exhibition details"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

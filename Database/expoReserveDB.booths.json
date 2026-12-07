@@ -1,0 +1,85 @@
+[{
+  "_id": {
+    "$oid": "6b1457a8d4b77bcef4e33489"
+  },
+  "boothNumber": "A01 - Updated",
+  "size": "4m x 4m",
+  "price": 6999,
+  "status": "reserved",
+  "exhibition": {
+    "$oid": "6b1456e6d4b77bcef4e33488"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077403"
+  },
+  "boothNumber": "A02",
+  "size": "3m x 3m",
+  "price": 450,
+  "status": "available",
+  "exhibition": {
+    "$oid": "6b1456e6d4b77bcef4e33488"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077404"
+  },
+  "boothNumber": "A03",
+  "size": "4m x 4m",
+  "price": 700,
+  "status": "available",
+  "exhibition": {
+    "$oid": "6b1456e6d4b77bcef4e33488"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077405"
+  },
+  "boothNumber": "T01",
+  "size": "3m x 3m",
+  "price": 500,
+  "status": "available",
+  "exhibition": {
+    "$oid": "6b1563086eb9a49da3077401"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077406"
+  },
+  "boothNumber": "T02",
+  "size": "6m x 3m",
+  "price": 950,
+  "status": "available",
+  "exhibition": {
+    "$oid": "6b1563086eb9a49da3077401"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077407"
+  },
+  "boothNumber": "G01",
+  "size": "3m x 3m",
+  "price": 400,
+  "status": "available",
+  "exhibition": {
+    "$oid": "6b1563086eb9a49da3077402"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077408"
+  },
+  "boothNumber": "G02",
+  "size": "4m x 3m",
+  "price": 650,
+  "status": "available",
+  "exhibition": {
+    "$oid": "6b1563086eb9a49da3077402"
+  }
+}]

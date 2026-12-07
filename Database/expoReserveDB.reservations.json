@@ -1,0 +1,34 @@
+[{
+  "_id": {
+    "$oid": "6b1458fcd4b77bcef4e3348b"
+  },
+  "exhibitorName": "Daniel Tan",
+  "exhibitorEmail": "daniel@outlook.com",
+  "exhibitorCompany": "Tan Comic",
+  "reservationDate": "2026-12-05T18:33:32.744Z",
+  "status": "cancelled",
+  "booth": {
+    "$oid": "6b1457a8d4b77bcef4e33489"
+  },
+  "exhibition": {
+    "$oid": "6b1456e6d4b77bcef4e33488"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b14d1a5c800bc9e038c09c2"
+  },
+  "exhibitorName": "Daniel Tan",
+  "exhibitorEmail": "daniel@outlook.com",
+  "exhibitorCompany": "Tan Comic",
+  "reservationDate": "2026-12-06T03:08:21.218Z",
+  "status": "confirmed",
+  "booth": {
+    "$oid": "6b1457a8d4b77bcef4e33489"
+  },
+  "exhibition": {
+    "$oid": "6b1456e6d4b77bcef4e33488"
+  },
+  "__v": 0
+}]

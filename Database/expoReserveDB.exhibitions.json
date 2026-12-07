@@ -1,0 +1,67 @@
+[{
+  "_id": {
+    "$oid": "6b1456e6d4b77bcef4e33488"
+  },
+  "name": "Singapore ComicCon",
+  "description": "An exhibition featuring comics and collectibles.",
+  "start": {
+    "date": "2027-03-12",
+    "time": "09:00"
+  },
+  "end": {
+    "date": "2027-03-14",
+    "time": "20:00"
+  },
+  "venue": {
+    "$oid": "6b143a333743def5acc97d6a"
+  },
+  "organizer": {
+    "$oid": "6b1439cb87acb86cf315af66"
+  },
+  "status": "open",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077401"
+  },
+  "name": "Singapore Tech Expo",
+  "description": "A technology and innovation exhibition.",
+  "start": {
+    "date": "2027-05-06",
+    "time": "09:00"
+  },
+  "end": {
+    "date": "2027-05-08",
+    "time": "18:00"
+  },
+  "venue": {
+    "$oid": "6b1563086eb9a49da30773ff"
+  },
+  "organizer": {
+    "$oid": "6b1439cb87acb86cf315af66"
+  },
+  "status": "open"
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077402"
+  },
+  "name": "Green Living Fair",
+  "description": "An exhibition about sustainable products and living.",
+  "start": {
+    "date": "2027-06-20",
+    "time": "10:00"
+  },
+  "end": {
+    "date": "2027-06-21",
+    "time": "18:00"
+  },
+  "venue": {
+    "$oid": "6b1563086eb9a49da3077400"
+  },
+  "organizer": {
+    "$oid": "6b1439cb87acb86cf315af66"
+  },
+  "status": "open"
+}]

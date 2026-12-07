@@ -1,0 +1,31 @@
+[{
+  "_id": {
+    "$oid": "6b143a333743def5acc97d6a"
+  },
+  "name": "Harbourfront Exhibition Hall",
+  "address": "1 HarbourFront Place, Singapore",
+  "postalCode": "098633",
+  "capacity": 500,
+  "facilities": "Wi-Fi,Power",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da30773ff"
+  },
+  "name": " Suntec Singapore Convention & Exhibition Centre",
+  "address": "1 Raffles Boulevard, Singapore",
+  "postalCode": "039593",
+  "capacity": 800,
+  "facilities": "Wi-Fi, power, air-conditioning"
+},
+{
+  "_id": {
+    "$oid": "6b1563086eb9a49da3077400"
+  },
+  "name": "Changi Exhibition Centre",
+  "address": "9 Aviation Park Rd, Singapore",
+  "postalCode": "498760",
+  "capacity": 600,
+  "facilities": "Wi-Fi, power"
+}]
