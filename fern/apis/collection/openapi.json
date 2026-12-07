@@ -1,0 +1,818 @@
+{
+  "info": {
+    "title": "Ren JiaJun WAD Project",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Feature 1  Browse exhibitions"
+    },
+    {
+      "name": "Feature 2 Search exhibitions"
+    },
+    {
+      "name": "Feature 3  View exhibition details"
+    },
+    {
+      "name": "Feature 4 Browse and search booths"
+    },
+    {
+      "name": "Feature 5 Reserve a booth"
+    },
+    {
+      "name": "Feature 6 Manage reservation"
+    },
+    {
+      "name": "Feature 7 Organizer Managerment"
+    },
+    {
+      "name": "Manage Exhibitions"
+    },
+    {
+      "name": "Manage Venues"
+    },
+    {
+      "name": "Manage Booths"
+    },
+    {
+      "name": "Review Reservations"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Feature 4 Browse and search booths"
+        ],
+        "summary": "Get Booth by ID",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns one booth by its ID",
+        "operationId": "get",
+        "x-fern-sdk-group-name": [
+          "Feature 4 Browse and search booths"
+        ],
+        "x-fern-sdk-method-name": "Get Booth by ID"
+      }
+    },
+    "/api/booths": {
+      "post": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Booths"
+        ],
+        "summary": "Create Booth",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Adds an available booth to an existing exhibition. Form fields: boothNumber, size, price, exhibitionId.",
+        "operationId": "postApiBooths",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "boothNumber",
+                  "size",
+                  "price",
+                  "exhibitionId"
+                ],
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "string"
+                  },
+                  "boothNumber": {
+                    "type": "string"
+                  },
+                  "exhibitionId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Booths"
+        ],
+        "x-fern-sdk-method-name": "Create Booth"
+      }
+    },
+    "/api/venues": {
+      "get": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "summary": "Get all Venue",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns all venue",
+        "operationId": "getApiVenues",
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "x-fern-sdk-method-name": "Get all Venue"
+      },
+      "post": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "summary": "Add Venue",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Creates a venue. Form fields: name, address, postalCode, capacity, facilities",
+        "operationId": "postApiVenues",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "address",
+                  "postalCode",
+                  "capacity",
+                  "facilities"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "capacity": {
+                    "type": "string"
+                  },
+                  "facilities": {
+                    "type": "string"
+                  },
+                  "postalCode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "x-fern-sdk-method-name": "Add Venue"
+      }
+    },
+    "/api/Exhibitions": {
+      "get": {
+        "tags": [
+          "Feature 1  Browse exhibitions"
+        ],
+        "summary": "Get all exhibitions",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns all exhibitions and their venue name, address, and postal code",
+        "operationId": "getApiExhibitions",
+        "x-fern-sdk-group-name": [
+          "Feature 1  Browse exhibitions"
+        ],
+        "x-fern-sdk-method-name": "Get all exhibitions"
+      }
+    },
+    "/api/exhibitions": {
+      "post": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Exhibitions"
+        ],
+        "summary": "Create Exhibition",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Creates an exhibition linked to an existing venue and organizer. Required form fields: name, description, startDate, startTime, endDate, endTime, venueId, organizerId",
+        "operationId": "postApiExhibitions",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "description",
+                  "startDate",
+                  "startTime",
+                  "endDate",
+                  "endTime",
+                  "venueId",
+                  "organizerId"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "endTime": {
+                    "type": "string"
+                  },
+                  "venueId": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "startTime": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "organizerId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Exhibitions"
+        ],
+        "x-fern-sdk-method-name": "Create Exhibition"
+      }
+    },
+    "/api/reservations": {
+      "post": {
+        "tags": [
+          "Feature 5 Reserve a booth"
+        ],
+        "summary": "Reserve Booth",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Reserves a booth if it exists and is available. Required form fields: exhibitorName, exhibitorEmail, exhibitorCompany, boothId. The server sets the reservation date and confirmed status, then marks the booth as reserved.",
+        "operationId": "postApiReservations",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "exhibitorName",
+                  "exhibitorEmail",
+                  "exhibitorCompany",
+                  "boothId"
+                ],
+                "properties": {
+                  "boothId": {
+                    "type": "string"
+                  },
+                  "exhibitorName": {
+                    "type": "string"
+                  },
+                  "exhibitorEmail": {
+                    "type": "string"
+                  },
+                  "exhibitorCompany": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 5 Reserve a booth"
+        ],
+        "x-fern-sdk-method-name": "Reserve Booth"
+      }
+    },
+    "/api/booths/search": {
+      "post": {
+        "tags": [
+          "Feature 4 Browse and search booths"
+        ],
+        "summary": "Search Booth",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Filters booths using any supplied form fields. Optional fields: exhibitionId, size, price, status",
+        "operationId": "postApiBoothsSearch",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "exhibitionId",
+                  "size",
+                  "price",
+                  "status"
+                ],
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "exhibitionId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 4 Browse and search booths"
+        ],
+        "x-fern-sdk-method-name": "Search Booth"
+      }
+    },
+    "/api/exhibitions/search": {
+      "post": {
+        "tags": [
+          "Feature 2 Search exhibitions"
+        ],
+        "summary": "Search Exhibitions by Event name,date or id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Searches by any fields. Name search is case-insensitive; date matches the exhibition’s start date; Optional form fields: name, date (YYYY-MM-DD), venueId",
+        "operationId": "postApiExhibitionsSearch",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ComicCon"
+                ],
+                "properties": {
+                  "ComicCon": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 2 Search exhibitions"
+        ],
+        "x-fern-sdk-method-name": "Search Exhibitions by Event name,date or id"
+      }
+    },
+    "/api/booths/6b1457a8d4b77bcef4e33489": {
+      "put": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Booths"
+        ],
+        "summary": "Update Booth",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "boothNumber",
+            "schema": {
+              "type": "string"
+            },
+            "example": "A01-Updated"
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "string"
+            },
+            "example": "4m x 3m"
+          },
+          {
+            "in": "query",
+            "name": "price",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "600"
+          }
+        ],
+        "description": "Updates a booth’s number, size, or price. Form fields: boothNumber, size, price",
+        "operationId": "putApiBooths6b1457a8d4b77bcef4e33489",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "boothNumber",
+                  "size",
+                  "price"
+                ],
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "string"
+                  },
+                  "boothNumber": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Booths"
+        ],
+        "x-fern-sdk-method-name": "Update Booth"
+      },
+      "delete": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Booths"
+        ],
+        "summary": "Delete Booth by id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Deletes a booth only if no reservation refers to it",
+        "operationId": "deleteApiBooths6b1457a8d4b77bcef4e33489",
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Booths"
+        ],
+        "x-fern-sdk-method-name": "Delete Booth by id"
+      }
+    },
+    "/api/venues/6b143a333743def5acc97d6a": {
+      "get": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "summary": "Get Venue by ID",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns one venue by its ID",
+        "operationId": "getApiVenues6b143a333743def5acc97d6a",
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "x-fern-sdk-method-name": "Get Venue by ID"
+      },
+      "put": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "summary": "Update Venue",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Updates venue details. Form fields: name, address, postalCode, capacity, facilities",
+        "operationId": "putApiVenues6b143a333743def5acc97d6a",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "address",
+                  "postalCode",
+                  "capacity",
+                  "facilities"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "capacity": {
+                    "type": "string"
+                  },
+                  "facilities": {
+                    "type": "string"
+                  },
+                  "postalCode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "x-fern-sdk-method-name": "Update Venue"
+      },
+      "delete": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "summary": "Delete Venue",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Deletes a venue only if no exhibition uses it. Success",
+        "operationId": "deleteApiVenues6b143a333743def5acc97d6a",
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Venues"
+        ],
+        "x-fern-sdk-method-name": "Delete Venue"
+      }
+    },
+    "/api/reservations#postApiReservations2": {
+      "post": {
+        "tags": [
+          "Feature 5 Reserve a booth"
+        ],
+        "summary": "Reserve Booth 2",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiReservations2",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "exhibitorName",
+                  "exhibitorEmail",
+                  "exhibitorCompany",
+                  "boothId"
+                ],
+                "properties": {
+                  "boothId": {
+                    "type": "string"
+                  },
+                  "exhibitorName": {
+                    "type": "string"
+                  },
+                  "exhibitorEmail": {
+                    "type": "string"
+                  },
+                  "exhibitorCompany": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 5 Reserve a booth"
+        ],
+        "x-fern-sdk-method-name": "Reserve Booth 2"
+      }
+    },
+    "/api/reservations/exhibitor/Daniel%20Tan": {
+      "get": {
+        "tags": [
+          "Feature 6 Manage reservation"
+        ],
+        "summary": "Get Reservations by Exhibitor Name",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns reservations matching the exact exhibitor name, with booth and exhibition details",
+        "operationId": "getApiReservationsExhibitorDaniel%20tan",
+        "x-fern-sdk-group-name": [
+          "Feature 6 Manage reservation"
+        ],
+        "x-fern-sdk-method-name": "Get Reservations by Exhibitor Name"
+      }
+    },
+    "/api/exhibitions/6b1456e6d4b77bcef4e33488": {
+      "get": {
+        "tags": [
+          "Feature 3  View exhibition details"
+        ],
+        "summary": "View Exhibition Details",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns one exhibition by its MongoDB ID and includes its venue details",
+        "operationId": "getApiExhibitions6b1456e6d4b77bcef4e33488",
+        "x-fern-sdk-group-name": [
+          "Feature 3  View exhibition details"
+        ],
+        "x-fern-sdk-method-name": "View Exhibition Details"
+      },
+      "put": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Exhibitions"
+        ],
+        "summary": "Update Exhibition",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Updates exhibition details. Form fields: name, description, startDate, startTime, endDate, endTime, venueId, status",
+        "operationId": "putApiExhibitions6b1456e6d4b77bcef4e33488",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "description",
+                  "startDate",
+                  "startTime",
+                  "endDate",
+                  "endTime",
+                  "venueId",
+                  "status"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "endTime": {
+                    "type": "string"
+                  },
+                  "venueId": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "startTime": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Exhibitions"
+        ],
+        "x-fern-sdk-method-name": "Update Exhibition"
+      },
+      "delete": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Manage Exhibitions"
+        ],
+        "summary": "Delete Exhibitions",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Deletes an exhibition and its booths if no reservations are linked to it",
+        "operationId": "deleteApiExhibitions6b1456e6d4b77bcef4e33488",
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Manage Exhibitions"
+        ],
+        "x-fern-sdk-method-name": "Delete Exhibitions"
+      }
+    },
+    "/api/reservations/6b1458fcd4b77bcef4e3348b": {
+      "delete": {
+        "tags": [
+          "Feature 6 Manage reservation"
+        ],
+        "summary": "Cancel Reservation",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Marks a reservation as cancelled and makes its booth available again",
+        "operationId": "deleteApiReservations6b1458fcd4b77bcef4e3348b",
+        "x-fern-sdk-group-name": [
+          "Feature 6 Manage reservation"
+        ],
+        "x-fern-sdk-method-name": "Cancel Reservation"
+      }
+    },
+    "/api/booths/exhibition/6b1456e6d4b77bcef4e33488": {
+      "get": {
+        "tags": [
+          "Feature 4 Browse and search booths"
+        ],
+        "summary": "Get Booths by Exhibition",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns booths linked with the exhibition ID",
+        "operationId": "getApiBoothsExhibition6b1456e6d4b77bcef4e33488",
+        "x-fern-sdk-group-name": [
+          "Feature 4 Browse and search booths"
+        ],
+        "x-fern-sdk-method-name": "Get Booths by Exhibition"
+      }
+    },
+    "/api/reservations/exhibition/6b1456e6d4b77bcef4e33488": {
+      "get": {
+        "tags": [
+          "Feature 7 Organizer Managerment",
+          "Review Reservations"
+        ],
+        "summary": "Review Reservation by exhibition id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Returns reservations for the exhibition ID, with booth and exhibition details",
+        "operationId": "getApiReservationsExhibition6b1456e6d4b77bcef4e33488",
+        "x-fern-sdk-group-name": [
+          "Feature 7 Organizer Managerment",
+          "Review Reservations"
+        ],
+        "x-fern-sdk-method-name": "Review Reservation by exhibition id"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ]
+}

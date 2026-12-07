@@ -1,0 +1,10 @@
+{
+  "desiredContentHash": "fe05895828a7f32bc8715806d25bf5e4bf6979d637958c409b8c5423be07926e",
+  "docsUrl": "https://ren-jiajun-s-team.docs.buildwithfern.com",
+  "starter": {
+    "repoOwner": "fern-api",
+    "repoName": "docs-starter-internal",
+    "commitSha": "572bf89d934c52de747c1fad185136827eeb0ce7",
+    "label": "2026-11-19-layout3-centered-tabs"
+  }
+}
